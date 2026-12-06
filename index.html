@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rohit Raj Soni — Lead Backend Engineer</title>
+<meta name="description" content="Rohit Raj Soni — Lead Backend Engineer with 13 years of experience in Java, Spring Boot, microservices and AWS serverless.">
+<meta property="og:title" content="Rohit Raj Soni — Lead Backend Engineer">
+<meta property="og:description" content="13 years building resilient backend platforms with Java, Spring Boot, microservices and AWS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafaf9;
+    --surface: #ffffff;
+    --text: #1c1917;
+    --muted: #57534e;
+    --faint: #a8a29e;
+    --line: #e7e5e4;
+    --accent: #0f766e;
+    --accent-soft: #ccfbf1;
+    --chip: #f5f5f4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0c0a09;
+      --surface: #1c1917;
+      --text: #f5f5f4;
+      --muted: #a8a29e;
+      --faint: #78716c;
+      --line: #292524;
+      --accent: #2dd4bf;
+      --accent-soft: #134e4a;
+      --chip: #292524;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+
+  /* nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  nav .brand { font-weight: 700; color: var(--text); }
+  nav ul { display: flex; gap: 20px; list-style: none; font-size: 14px; }
+  nav ul a { color: var(--muted); }
+  nav ul a:hover { color: var(--text); text-decoration: none; }
+  @media (max-width: 640px) { nav ul { display: none; } }
+
+  /* hero */
+  header.hero { padding: 72px 0 56px; }
+  .hero .wrap { display: flex; gap: 40px; align-items: center; }
+  .avatar {
+    flex: none; width: 148px; height: 148px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent);
+    display: grid; place-items: center; font-size: 48px; font-weight: 800;
+    overflow: hidden; border: 4px solid var(--surface);
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .eyebrow { font: 500 13px/1 "JetBrains Mono", monospace; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; }
+  h1 { font-size: clamp(34px, 6vw, 52px); line-height: 1.1; letter-spacing: -.02em; margin: 12px 0; }
+  .tagline { color: var(--muted); font-size: 18px; max-width: 560px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 16px; border-radius: 8px; font-size: 14px; font-weight: 600;
+    border: 1px solid var(--line); background: var(--surface); color: var(--text);
+  }
+  .btn:hover { text-decoration: none; border-color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .btn svg { width: 16px; height: 16px; fill: currentColor; }
+  @media (max-width: 640px) {
+    header.hero { padding: 48px 0 40px; }
+    .hero .wrap { flex-direction: column; align-items: flex-start; gap: 24px; }
+    .avatar { width: 112px; height: 112px; font-size: 36px; }
+  }
+
+  /* stats */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 64px; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .stat b { display: block; font-size: 26px; letter-spacing: -.02em; }
+  .stat span { color: var(--muted); font-size: 13px; }
+  @media (max-width: 640px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+
+  /* sections */
+  section { padding: 8px 0 56px; scroll-margin-top: 64px; }
+  h2 {
+    font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--faint); margin-bottom: 24px; display: flex; align-items: center; gap: 12px;
+  }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .about p { font-size: 17px; color: var(--muted); }
+  .about p strong { color: var(--text); }
+
+  /* timeline */
+  .job { position: relative; padding-left: 28px; padding-bottom: 36px; }
+  .job::before { content: ""; position: absolute; left: 5px; top: 10px; bottom: 0; width: 2px; background: var(--line); }
+  .job:last-child::before { bottom: 36px; }
+  .job::after {
+    content: ""; position: absolute; left: 0; top: 6px; width: 12px; height: 12px;
+    border-radius: 50%; background: var(--bg); border: 2px solid var(--accent);
+  }
+  .job.current::after { background: var(--accent); }
+  .job-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .job h3 { font-size: 18px; }
+  .job .co { color: var(--accent); font-weight: 600; }
+  .job .when { font: 500 13px/1.8 "JetBrains Mono", monospace; color: var(--faint); white-space: nowrap; }
+  .job ul { margin: 10px 0 0 18px; color: var(--muted); }
+  .job li { margin: 6px 0; }
+  .job li::marker { color: var(--faint); }
+
+  /* skills */
+  .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .card h3 { font-size: 15px; margin-bottom: 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { background: var(--chip); border-radius: 6px; padding: 3px 9px; font-size: 13px; color: var(--muted); }
+  .chip.hl { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  @media (max-width: 640px) { .skills { grid-template-columns: 1fr; } }
+
+  /* lists */
+  .list { display: grid; gap: 12px; }
+  .row { display: flex; justify-content: space-between; gap: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .row h3 { font-size: 16px; }
+  .row p { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .row .when { font: 500 13px/1.6 "JetBrains Mono", monospace; color: var(--faint); white-space: nowrap; }
+  @media (max-width: 640px) { .row { flex-direction: column; gap: 4px; } }
+
+  .contact { text-align: center; padding: 48px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+  .contact h3 { font-size: 26px; letter-spacing: -.01em; }
+  .contact p { color: var(--muted); margin: 8px 0 20px; }
+  .contact .links { justify-content: center; }
+
+  footer { text-align: center; color: var(--faint); font-size: 13px; padding: 32px 0 48px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Rohit Raj Soni</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="avatar">
+      <img src="profile.jpg" alt="Rohit Raj Soni" onerror="this.remove()">RS
+    </div>
+    <div>
+      <div class="eyebrow">Lead Backend Engineer · Bengaluru, India</div>
+      <h1>Rohit Raj Soni</h1>
+      <p class="tagline">I design and build resilient, large-scale backend platforms with Java, Spring Boot, microservices and AWS serverless.</p>
+      <div class="links">
+        <a class="btn primary" href="mailto:rohitrajsoni.137@gmail.com">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg>
+          Email me
+        </a>
+        <a class="btn" href="https://www.linkedin.com/in/rohitrajsoni/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14ZM8.3 18.3V10H5.7v8.3h2.6ZM7 8.9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm11.3 9.4v-4.6c0-2.4-1.3-3.6-3.1-3.6-1.4 0-2.1.8-2.4 1.3V10h-2.6v8.3h2.6v-4.4c0-1.1.4-1.9 1.5-1.9s1.4.9 1.4 2v4.3h2.6Z"/></svg>
+          LinkedIn
+        </a>
+        <a class="btn" href="https://github.com/ROHITRAJSONI" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="stats">
+    <div class="stat"><b>13+</b><span>years in backend engineering</span></div>
+    <div class="stat"><b>10x</b><span>faster threat response at RSA</span></div>
+    <div class="stat"><b>2×</b><span>AWS certified</span></div>
+    <div class="stat"><b>Gold</b><span>medalist, MCA</span></div>
+  </div>
+
+  <section id="about" class="about">
+    <h2>About</h2>
+    <p><strong>Lead Backend Engineer with 13 years of experience.</strong> I'm a Java developer who builds and optimizes large-scale, user-focused platforms. I specialize in resilient backend architectures using Spring Boot, microservices and a wide range of SQL and NoSQL databases, with deep expertise in AWS serverless (Lambda, ECS) and asynchronous messaging (RabbitMQ, SQS). I'm a results-oriented engineer and an academic gold medalist, and I care about driving real business advantage through technical innovation and continuous improvement.</p>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+
+    <div class="job current">
+      <div class="job-head">
+        <h3>Lead Developer · <span class="co">Moder Solutions</span></h3>
+        <span class="when">03/2025 – Present · Bengaluru</span>
+      </div>
+      <ul>
+        <li>Led end-to-end architecture and delivery of a highly scalable, robust and performant mortgage document processing platform.</li>
+        <li>Designed and built backend services with Java, Spring Boot and MongoDB for large-scale document classification and data extraction.</li>
+        <li>Built and optimized asynchronous, event-driven workflows for high-volume mortgage document and data processing.</li>
+        <li>Used AWS S3, SQS, Lambda and ECS to deliver cloud-native, resilient and cost-conscious solutions.</li>
+        <li>Drove integrations with multiple upstream and downstream mortgage systems for seamless data exchange.</li>
+        <li>Focused on scalability, fault tolerance and performance across services and pipelines.</li>
+        <li>Worked with cross-functional stakeholders to turn business and compliance requirements into technical designs and plans.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <h3>Senior Software Engineer · <span class="co">RSA Security</span></h3>
+        <span class="when">10/2020 – 03/2025 · Bengaluru</span>
+      </div>
+      <ul>
+        <li>Improved the speed and efficiency of the NetWitness platform for faster threat detection, increasing real-time alerting by over 40%.</li>
+        <li>Integrated NetWitness with SOAR platforms (ThreatConnect, Palo Alto XSOAR) and endpoint detection (CrowdStrike), giving a 10x improvement in threat response time.</li>
+        <li>Established MTTA, MTTD and MTTR metrics that gave customers insight into analyst hours and operational efficiency.</li>
+        <li>Partially deployed on the Esper engine, cutting processing time for real-time event handling by 50%.</li>
+        <li>Led the migration of legacy NetWitness backend services to a microservices architecture, improving overall system performance by 30%.</li>
+        <li>Championed best practices through regular code reviews, reducing defect count by 50%.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <h3>Technology Analyst · <span class="co">Infosys</span></h3>
+        <span class="when">07/2018 – 09/2020 · Bengaluru</span>
+      </div>
+      <ul>
+        <li>Turned the Catalog Application into an Advanced Configuration Engine using Vert.x and RxJava, reducing CPU utilization by over 25%.</li>
+        <li>Built a verification tool, adopted organization-wide, that checks data before it's stored in Couchbase, improving data quality by 90%.</li>
+        <li>Built a blue-green deployment strategy with XLRelease for zero user disruption during upgrades and maintenance.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <h3>System Analyst · <span class="co">Alight Solutions</span></h3>
+        <span class="when">02/2013 – 06/2018 · Noida</span>
+      </div>
+      <ul>
+        <li>Contributed to migrating Alight's website to Upoint, a unified portal across cloud and third-party apps, improving accessibility by 40% (Java, Spring Boot, MySQL, MongoDB, RabbitMQ).</li>
+        <li>Engineered complex business logic to calculate pricing for coverage options with 90% accuracy.</li>
+        <li>Streamlined life-event change workflows, doubling customer satisfaction.</li>
+        <li>Developed automated test plans and mainframe job scheduling, increasing operational efficiency by 40%.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="card">
+        <h3>Languages &amp; Frameworks</h3>
+        <div class="chips">
+          <span class="chip hl">Java 8/11/17</span><span class="chip hl">Spring Boot</span><span class="chip">Spring Cloud</span><span class="chip hl">Spring AI</span><span class="chip">Vert.x</span><span class="chip">Quarkus</span><span class="chip">JavaScript</span><span class="chip">Groovy</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>AWS Cloud</h3>
+        <div class="chips">
+          <span class="chip hl">ECS</span><span class="chip hl">Lambda</span><span class="chip hl">Bedrock</span><span class="chip">EventBridge</span><span class="chip">SQS</span><span class="chip">S3</span><span class="chip">DynamoDB</span><span class="chip">CloudWatch</span><span class="chip">Secrets Manager</span><span class="chip">Config Manager</span><span class="chip">Parameter Store</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Data &amp; Messaging</h3>
+        <div class="chips">
+          <span class="chip hl">Kafka</span><span class="chip hl">RabbitMQ</span><span class="chip">MySQL</span><span class="chip">Oracle</span><span class="chip hl">MongoDB</span><span class="chip">DynamoDB</span><span class="chip">DocumentDB</span><span class="chip">Couchbase / CouchDB</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Design &amp; Concurrency</h3>
+        <div class="chips">
+          <span class="chip hl">Microservices Architecture</span><span class="chip">Multithreading</span><span class="chip">Design Patterns</span><span class="chip">DI (Dagger, Guice)</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>DevOps &amp; Tools</h3>
+        <div class="chips">
+          <span class="chip">Maven</span><span class="chip">Gradle</span><span class="chip">Git</span><span class="chip">Bitbucket</span><span class="chip">Jira</span><span class="chip">Confluence</span><span class="chip">Control-M</span><span class="chip">Pentaho</span><span class="chip">Cucumber</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Languages</h3>
+        <div class="chips">
+          <span class="chip">English</span><span class="chip">Hindi</span><span class="chip">Maghi</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="achievements">
+    <h2>Achievements</h2>
+    <div class="list">
+      <div class="row"><div><h3>Outstanding Award · Moder Solutions</h3><p>For conceptualizing and leading the execution of a high-impact initiative.</p></div><span class="when">01/2026</span></div>
+      <div class="row"><div><h3>Excellence Award · RSA Security</h3><p>For commitment to service and customer experience.</p></div><span class="when">09/2024</span></div>
+      <div class="row"><div><h3>Gold Medalist &amp; Merit Scholarship · Sathyabama University</h3><p>Secured first position in academics during MCA.</p></div><span class="when">03/2013</span></div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <h2>Certifications</h2>
+    <div class="list">
+      <div class="row"><div><h3>AWS Certified DevOps Engineer – Professional</h3></div><span class="when">SEP 2021</span></div>
+      <div class="row"><div><h3>AWS Certified Developer – Associate</h3></div><span class="when">JUL 2021</span></div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="list">
+      <div class="row"><div><h3>Master of Computer Applications · Sathyabama University, Chennai</h3><p>CGPA 8.98/10 · University rank holder</p></div><span class="when">2013</span></div>
+      <div class="row"><div><h3>Bachelor of Computer Applications · Nalanda College, Bihar Sharif</h3><p>78.5%</p></div><span class="when">2010</span></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact">
+      <h3>Let's build something resilient.</h3>
+      <p>Open to conversations about backend architecture, cloud platforms and leadership roles.</p>
+      <div class="links">
+        <a class="btn primary" href="mailto:rohitrajsoni.137@gmail.com">rohitrajsoni.137@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/rohitrajsoni/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>© 2026 Rohit Raj Soni</footer>
+
+</body>
+</html>
